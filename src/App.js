@@ -1,16 +1,19 @@
-import { useState } from "react" 
+import { useState, useEffect } from "react" 
 const App = () => {
-const [number, setNumber]=useState(0);
+          const[state, setState] = useState("Hyderabad");
+
+  useEffect(() => {
+    if(state === "Hyderabad"){
+      setState("Bangalore");
+    }else{
+      setState("delhi");
+    }
+  },[]);
 
   return (
-       <div>
-      <h1>{number}</h1>
-      <button onClick={()=>setNumber(number+1)}>increase</button>
-            <button onClick={()=>setNumber(number-1)}>dec</button>
-
-            <button onClick={()=>setNumber(0)}>reset</button>
-
-    </div>
+    
+      <h1>My City is {state}</h1>
+    
   )
 }
 
