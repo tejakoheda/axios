@@ -1,16 +1,23 @@
-import ComponentB from './componentB'
-import React from 'react'
-export const userContext = React.createContext()
-const App = () => {
+import useCounter from "./useCounter";
+import "./App.css";
+
+function Counter() {
+  const { count, increment, decrement, reset } = useCounter(5);
+   
+
+  
+
   return (
     <div>
-      <center>
-        <userContext.Provider value={'Teja'}>
-          <ComponentB />
-        </userContext.Provider>
-      </center>
+      <h2>Count: {count}</h2>
+      <div className="teja">
+      <button type="button" class="btn btn-primary btn-sm" onClick={increment}>+</button>
+            <button type="button" class="btn btn-primary btn-sm" onClick={decrement}>-</button>
+                        <button type="button" class="btn btn-primary btn-sm" onClick={reset}>Reset</button>
+</div>
     </div>
-  )
+  );
 }
 
-export default App
+export default Counter;
+
